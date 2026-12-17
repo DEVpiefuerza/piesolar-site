@@ -16,8 +16,6 @@ NAV = [
     ("tools", "/tools/", "Tools"),
 ]
 
-LOGO = """<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#5b2a8c"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#f5b301"/><path d="M22.5 9 l-6 12 h5 l-3 10 9-14 h-5.5 l3.5-8z" fill="#fff"/></svg>"""
-
 def page(meta, body):
     depth = meta["out"].count("/")
     navhtml = "".join(
@@ -30,14 +28,15 @@ def page(meta, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(meta["title"])}</title>
 <meta name="description" content="{html.escape(meta["desc"])}">
-<link rel="icon" href="data:image/svg+xml,{LOGO.replace('"', "'").replace('#', '%23').replace(' aria-hidden=\'true\'', " xmlns='http://www.w3.org/2000/svg'")}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/">{LOGO}<span>Pie <b>Solar</b></span></a>
+  <a class="logo" href="/"><img src="/assets/pie-mark.png" width="80" height="40" alt=""><span>Pie <b>Solar</b></span></a>
   <button class="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" aria-label="Main">{navhtml}</nav>
 </div></header>

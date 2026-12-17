@@ -42,7 +42,7 @@ button,.btn,input,select,textarea{font:inherit;font-size:16px}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 21px "Outfit",sans-serif;margin-right:auto}
-.logo svg{width:34px;height:34px;flex:none}
+.logo img{height:40px;width:auto;flex:none;display:block}
 .logo b{color:var(--grn)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}

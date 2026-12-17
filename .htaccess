@@ -1,4 +1,0 @@
-# Serve the static site's index.html before anything else
-DirectoryIndex index.html index.php
-Options -Indexes
-ErrorDocument 404 /404.html

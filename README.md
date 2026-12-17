@@ -6,3 +6,5 @@ Static site for Pie Solar: home, How solar works, Size a system (calculator), Re
 - `assets/` holds the shared CSS and the page scripts.
 - Pushing to `main` deploys to cPanel `public_html` through `.github/workflows/deploy.yml` (needs `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` secrets).
 - Each tool lives in its own repo and deploys to its own folder under `/tools/`. The deploy only touches files this repo uploaded, so it never removes a tool.
+
+- Never deploy a root `.htaccess`: `public_html` also contains the addon domains (piefuerza.com, apvtrust.org, pactumdei.org), and Apache applies the root `.htaccess` to their folders too.

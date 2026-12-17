@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Size a solar system | Pie Solar</title>
+<meta name="description" content="Estimate how many kilowatts and panels your home needs from your own 12 months of electricity usage, and work out any quote&#x27;s price per watt.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'><circle cx='20' cy='20' r='18' fill='%235b2a8c'/><path d='M20 20 L20 2 A18 18 0 0 1 35.6 11 Z' fill='%23f5b301'/><path d='M22.5 9 l-6 12 h5 l-3 10 9-14 h-5.5 l3.5-8z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#5b2a8c"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#f5b301"/><path d="M22.5 9 l-6 12 h5 l-3 10 9-14 h-5.5 l3.5-8z" fill="#fff"/></svg><span>Pie <b>Solar</b></span></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/how-solar-works/">How solar works</a><a href="/sizing/" aria-current=page>Size a system</a><a href="/review-a-quote/">Review a quote</a><a href="/tools/">Tools</a></nav>
+</div></header>
+<main>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.out{position:sticky;top:86px}
+@media(max-width:860px){.out{position:static}}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--grn);border-radius:7px}
+.verdict{font-weight:600;margin:6px 0 0}
+</style>
+<section class="pagehead"><div class="wrap">
+  <h1>How big a system do you need?</h1>
+  <p class="lead">Start from what your home actually uses, not from your roof's size or a salesperson's guess. This takes your last 12 months of electricity use and works out the system that covers it.</p>
+</div></section>
+
+<section class="band"><div class="wrap calc">
+  <form class="form" id="calc" onsubmit="return false">
+    <div class="note" style="margin:0"><b>First, find your usage.</b> Your utility bill or online account shows kilowatt-hours (kWh) used each month. Add up the last 12 months, or use the yearly total if the account shows one. A full year matters because summer air conditioning can double a bill.</div>
+    <div class="row2">
+      <div class="f"><label for="use">Electricity used in the last 12 months</label><input id="use" type="number" min="0" step="1" inputmode="numeric" value="12000"><small>kWh per year</small></div>
+      <div class="f"><label for="mode">Or I only know…</label><select id="mode"><option value="year">The yearly total</option><option value="month">A monthly average</option></select><small>Pick monthly to enter one month's average.</small></div>
+    </div>
+    <div class="f">
+      <span class="lbl">Planning to add anything that uses a lot of power?</span>
+      <label class="chk"><input type="checkbox" id="ev"><span>An electric car <small style="display:block">Adds about 3,500 kWh a year for 12,000 miles of driving.</small></span></label>
+      <label class="chk"><input type="checkbox" id="hp"><span>Switching gas heat or a gas water heater to electric <small style="display:block">Adds roughly 2,000 kWh a year; varies a lot by home.</small></span></label>
+      <label class="chk"><input type="checkbox" id="pool"><span>A pool pump <small style="display:block">Adds roughly 1,500 kWh a year.</small></span></label>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="region">Where's the house?</label><select id="region"><option value="1600">Central Valley / inland California</option><option value="1700">Desert (Palm Springs, Imperial)</option><option value="1450">Coastal California</option><option value="1300">Bay Area fog belt / north coast</option><option value="custom">I'll enter my own number</option></select><small>Sets how much power each kW of panels makes in a year.</small></div>
+      <div class="f"><label for="pf">Yearly output per kW</label><input id="pf" type="number" min="500" max="2200" step="10" value="1600" inputmode="numeric"><small>kWh per kW of panels. For your exact roof, use <a href="https://pvwatts.nrel.gov/" target="_blank" rel="noopener">NREL PVWatts</a>.</small></div>
+    </div>
+    <div class="row2">
+      <div class="f"><label for="off">Cover this much of your usage</label><input id="off" type="number" min="10" max="150" step="5" value="100" inputmode="numeric"><small>Percent. Under net billing, going much past 100% rarely pays.</small></div>
+      <div class="f"><label for="pw">Panel size</label><input id="pw" type="number" min="200" max="700" step="5" value="430" inputmode="numeric"><small>Watts per panel, from the quote's spec sheet.</small></div>
+    </div>
+    <div class="f"><label for="price">Quoted price, before any incentives (optional)</label><input id="price" type="number" min="0" step="100" inputmode="numeric" placeholder="e.g. 24000"><small>The total cash price. If you only have a loan payment, ask for the cash price; it's the only fair way to compare quotes.</small></div>
+    <div class="f"><label for="qkw">Quoted system size (optional)</label><input id="qkw" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 7.74"><small>In kW DC, as printed on the quote. Leave blank to use the size calculated here.</small></div>
+  </form>
+
+  <div class="out" aria-live="polite">
+    <h2 style="font-size:26px">Your estimate</h2>
+    <div class="kpis">
+      <div><b id="kw">–</b><span>kW of panels</span></div>
+      <div><b id="np">–</b><span>panels</span></div>
+      <div><b id="prod">–</b><span>kWh made per year</span></div>
+    </div>
+    <p id="sum" style="margin-bottom:10px"></p>
+    <div id="quote" hidden>
+      <h3>The quote, per watt</h3>
+      <div class="kpis"><div><b id="ppw">–</b><span>dollars per watt</span></div><div><b id="qcov">–</b><span>of your usage covered</span></div></div>
+      <p id="qnote" class="small" style="margin:0"></p>
+    </div>
+    <p class="small" style="margin:14px 0 0">A rough estimate for comparing quotes, not a design. Roof direction, tilt and shade can change real output by 20% or more; a good installer will show you a production estimate for your roof.</p>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="wrap prose">
+  <h2>How the math works</h2>
+  <ol class="steps">
+    <li><b>Yearly usage</b> plus anything you plan to add, times the share you want to cover.</li>
+    <li><b>Divide by yearly output per kW.</b> That's the system size in kilowatts. In the Central Valley a kW of well-placed panels makes roughly 1,500 to 1,700 kWh a year.</li>
+    <li><b>Divide by panel size</b> and round up to get the panel count.</li>
+    <li><b>Price per watt</b> is the cash price divided by the system's watts. It's the simplest way to compare two quotes for different-size systems.</li>
+  </ol>
+  <div class="note"><b>Comparing quotes?</b> Get every quote as a cash price and in dollars per watt, for systems sized to the same usage. A low monthly loan payment can hide a high price, a long term, or a large "dealer fee" folded into the loan.</div>
+  <a class="btn" href="/review-a-quote/">Next: check the quote itself</a>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div><strong>Pie Solar</strong><br>Plain answers about home solar, from people who install it.</div>
+  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar</div>
+</div></footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/sizing.js"></script>
+</body>
+</html>

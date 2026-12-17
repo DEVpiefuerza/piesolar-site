@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How home solar works | Pie Solar</title>
+<meta name="description" content="Panels, inverters, batteries, permits and California net billing (NEM 3.0), explained plainly by a solar installer.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'><circle cx='20' cy='20' r='18' fill='%235b2a8c'/><path d='M20 20 L20 2 A18 18 0 0 1 35.6 11 Z' fill='%23f5b301'/><path d='M22.5 9 l-6 12 h5 l-3 10 9-14 h-5.5 l3.5-8z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#5b2a8c"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#f5b301"/><path d="M22.5 9 l-6 12 h5 l-3 10 9-14 h-5.5 l3.5-8z" fill="#fff"/></svg><span>Pie <b>Solar</b></span></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/how-solar-works/" aria-current=page>How solar works</a><a href="/sizing/">Size a system</a><a href="/review-a-quote/">Review a quote</a><a href="/tools/">Tools</a></nav>
+</div></header>
+<main>
+<style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;margin:8px 0 0}
+.flow div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.flow div b{display:block;font:700 17px "Outfit",sans-serif;margin:6px 0 4px}
+.flow div span{font-size:14px;color:var(--mut);line-height:1.45;display:block}
+.flow div svg{width:40px;height:40px}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:14px;height:14px;border-top:3px solid var(--grn);border-right:3px solid var(--grn);transform:translateY(-50%) rotate(45deg);z-index:1;background:transparent}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.flow div:not(:last-child)::after{right:50%;top:auto;bottom:-12px;transform:translateX(50%) rotate(135deg)}}
+.cmp{width:100%;border-collapse:collapse;margin:8px 0 1em;font-size:16px}
+.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-weight:600;background:var(--pur2)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:6px 0;margin-top:18px}
+.toc a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);text-decoration:none;color:var(--ink);font-size:15px}
+.toc a:hover{border-color:var(--pur)}
+section.band:nth-of-type(even){background:var(--pur2)}
+</style>
+<section class="pagehead"><div class="wrap">
+  <h1>How home solar works</h1>
+  <p class="lead">Sunlight becomes electricity on your roof, your house uses what it needs, and the rest goes to a battery or the grid. Here's each step, and what California's rules mean for your bill.</p>
+  <nav class="toc" aria-label="On this page"><a href="#path">The path of power</a><a href="#inverters">Inverters</a><a href="#billing">Net billing</a><a href="#batteries">Batteries</a><a href="#outages">Outages</a><a href="#process">Install timeline</a></nav>
+</div></section>
+
+<section class="band" id="path"><div class="wrap">
+  <h2>The path of power</h2>
+  <p class="lead" style="margin-bottom:20px">Five pieces of equipment, in order. If a quote can't tell you the brand and model of each one, ask.</p>
+  <div class="flow">
+    <div><svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="20" rx="2" fill="#2d2a5a"/><path d="M12 10v20M20 10v20M28 10v20M4 20h32" stroke="#8fb5ff" stroke-width="1.5"/></svg><b>1. Panels</b><span>Turn sunlight into DC electricity. Rated in watts; most new home panels are roughly 400 to 450 W each.</span></div>
+    <div><svg viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="28" rx="3" fill="#5b2a8c"/><path d="M14 16c2-4 4-4 6 0s4 4 6 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M14 25h12" stroke="#f5b301" stroke-width="2.5"/></svg><b>2. Inverter</b><span>Changes DC into the AC your home uses. Either one box on the wall or a small one under each panel.</span></div>
+    <div><svg viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" rx="3" fill="#fff" stroke="#1c1622" stroke-width="2"/><path d="M13 11h14M13 17h14M13 23h14M13 29h14" stroke="#1c1622" stroke-width="2"/></svg><b>3. Your panel</b><span>Solar feeds your main electrical panel through a breaker, so the house uses solar power first.</span></div>
+    <div><svg viewBox="0 0 40 40"><rect x="10" y="8" width="20" height="28" rx="4" fill="#1f8a4c"/><rect x="16" y="4" width="8" height="5" rx="1" fill="#1f8a4c"/><path d="M21 14l-5 9h5l-2 8 7-11h-5l2-6z" fill="#fff"/></svg><b>4. Battery</b><span>Optional. Stores extra daytime power for the evening, or for outages.</span></div>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#fff" stroke="#1c1622" stroke-width="2"/><path d="M20 20l7-6" stroke="#c8371e" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="2.5" fill="#1c1622"/></svg><b>5. Utility meter</b><span>Measures power you take from the grid and power you send back. The utility bills and credits you from it.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="inverters"><div class="wrap prose">
+  <h2>Microinverters or a string inverter?</h2>
+  <p>Both work well when installed properly. The difference is where the conversion happens.</p>
+  <div style="overflow-x:auto"><table class="cmp">
+    <thead><tr><th></th><th>Microinverters</th><th>String inverter</th></tr></thead>
+    <tbody>
+      <tr><td><b>Where</b></td><td>One under each panel</td><td>One box, usually on a wall by the main panel</td></tr>
+      <tr><td><b>Shade</b></td><td>A shaded panel only lowers its own output</td><td>Shade on some panels can pull down a whole string unless optimizers are added</td></tr>
+      <tr><td><b>Monitoring</b></td><td>Panel by panel</td><td>Whole system, or per panel with optimizers</td></tr>
+      <tr><td><b>Repairs</b></td><td>Work happens on the roof</td><td>Work happens on the ground</td></tr>
+      <tr><td><b>Batteries</b></td><td>Usually an AC-coupled battery</td><td>Hybrid inverters can run panels and battery together</td></tr>
+    </tbody>
+  </table></div>
+  <p>What matters more than the type: the brand's warranty length, whether the installer will still be around to honor the workmanship warranty, and that the equipment is on the <a href="https://www.energy.ca.gov/programs-and-topics/programs/solar-equipment-lists">California Energy Commission's approved list</a>.</p>
+</div></section>
+
+<section class="band" id="billing"><div class="wrap prose">
+  <h2>How California bills solar now: net billing</h2>
+  <p>PG&amp;E, SCE and SDG&amp;E customers who applied for solar on or after April 15, 2023 are on the <b>Net Billing Tariff</b>, often called NEM 3.0. It changed solar math a lot:</p>
+  <ul>
+    <li><b>Power you use yourself is worth the most.</b> Every kilowatt-hour your panels supply directly to your house is one you don't buy at full retail price.</li>
+    <li><b>Power you send to the grid earns much less.</b> Exports are credited at a changing "avoided cost" value that is usually far below what you pay to buy power, and it varies by hour and month.</li>
+    <li><b>You're on a time-of-use rate.</b> Power costs the most in the late afternoon and evening, right when solar output drops off.</li>
+  </ul>
+  <div class="note"><b>What this means for you:</b> oversizing a system to "sell power back" rarely pays under net billing. A system sized to your actual usage, often paired with a battery to cover evenings, usually saves more. Be wary of any savings estimate built on the older NEM 2.0 rules, where exports earned close to retail value.</div>
+  <p class="small">Municipal utilities and some other providers have their own rules. If your power comes from a city utility, ask them how solar exports are credited.</p>
+</div></section>
+
+<section class="band" id="batteries"><div class="wrap prose">
+  <h2>Do you need a battery?</h2>
+  <p>Under net billing, a battery mostly earns its keep by storing cheap midday solar and using it during expensive evening hours, instead of exporting that power for a small credit. It can also keep chosen circuits running in an outage.</p>
+  <p>A battery makes the most sense if your evening use is high, your utility's peak prices are steep, or outages are a real problem where you live. It makes less sense if most of your usage already happens during sunny hours. Ask any installer to show savings <b>with and without</b> the battery so you can see what it adds for its cost.</p>
+</div></section>
+
+<section class="band" id="outages"><div class="wrap prose">
+  <h2>Why panels alone go dark in a blackout</h2>
+  <p>Grid-tied solar shuts off automatically when the grid goes down. That's a safety rule: it keeps your system from sending power onto lines that utility crews are repairing. To keep power during an outage you need a battery (or a system designed to island from the grid). If a salesperson says panels alone will keep your lights on, that's a red flag.</p>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>What happens after you sign</h2>
+  <ol class="steps" style="max-width:68ch">
+    <li><b>Cooling-off period.</b> California gives you 3 business days to cancel a home solar contract, or 5 if you're 65 or older (unless you signed at the contractor's place of business).</li>
+    <li><b>Site survey and design.</b> Roof, electrical panel and shading are checked; the plan set is drawn.</li>
+    <li><b>Permit.</b> Your city or county reviews the plans.</li>
+    <li><b>Installation.</b> Usually one to three days on site.</li>
+    <li><b>Inspection.</b> The city or county inspects the finished work, including the warning placards on your equipment.</li>
+    <li><b>Permission to Operate (PTO).</b> Your utility approves the system. Don't turn it on before PTO, and watch for your first bill on the solar rate.</li>
+  </ol>
+  <a class="btn" href="/sizing/">Next: figure out your size</a>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <div><strong>Pie Solar</strong><br>Plain answers about home solar, from people who install it.</div>
+  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar</div>
+</div></footer>
+<script src="/assets/site.js"></script>
+
+</body>
+</html>

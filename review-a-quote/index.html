@@ -10,6 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+<script>
+/* Microsoft Clarity (heatmaps, recordings, traffic). No ad tracking. Visitors can opt out; see /privacy/. */
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  var opt; try { opt = localStorage.getItem("pie-analytics"); } catch (e) {}
+  c[a]("consentv2", { ad_Storage: "denied", analytics_Storage: opt === "off" ? "denied" : "granted" });
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zv5saj3tsp");
+</script>
 
 </head>
 <body>
@@ -117,7 +127,7 @@ legend{font-weight:600;padding:0;margin-bottom:4px}
 </main>
 <footer><div class="wrap">
   <div><strong>Pie Solar</strong><br>Plain answers about home solar, from people who install it.</div>
-  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar</div>
+  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar · <a href="/privacy/">Privacy</a></div>
 </div></footer>
 <script src="/assets/site.js"></script>
 <script src="/assets/review.js"></script>

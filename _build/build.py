@@ -12,7 +12,7 @@ NAV = [
     ("home", "/", "Home"),
     ("how", "/how-solar-works/", "How solar works"),
     ("sizing", "/sizing/", "Size a system"),
-    ("review", "/review-a-quote/", "Review a quote"),
+    ("review", "/audit-a-quote/", "Audit a quote"),
     ("tools", "/tools/", "Tools"),
 ]
 
@@ -98,3 +98,15 @@ for f in sorted(PAGES.glob("*.html")):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(meta, body))
     print("built", meta["out"])
+
+# Old addresses that moved: a tiny page that forwards to the new one (keeps shared links working)
+MOVED = {"review-a-quote/index.html": "/audit-a-quote/"}
+for old, new in MOVED.items():
+    out = ROOT / old
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Pie Solar</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://piesolar.com{new}">
+<meta http-equiv="refresh" content="0; url={new}"><script>location.replace("{new}"+location.hash)</script></head>
+<body><p>This page moved to <a href="{new}">{new}</a>.</p></body></html>
+''')
+    print("forward", old, "->", new)

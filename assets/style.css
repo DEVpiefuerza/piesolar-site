@@ -44,6 +44,8 @@ button,.btn,input,select,textarea{font:inherit;font-size:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 21px "Outfit",sans-serif;margin-right:auto}
 .logo img{height:40px;width:auto;flex:none;display:block}
 .logo b{color:var(--grn)}
+.logo:hover,.logo:hover span{color:var(--ink)}
+.logo:hover b{color:var(--grn)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:16px}
 .nav a:hover{background:var(--pur2);color:var(--ink)}

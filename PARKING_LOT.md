@@ -4,15 +4,16 @@ Ideas we've agreed are worth doing, waiting their turn.
 
 ## ElevenLabs
 
-1. **"Ask Pie Solar" voice assistant** (next up)
-   - An ElevenLabs agent visitors can talk to from any page ("Is $3.80 a watt a good price?", "What's a dealer fee?").
-   - Knowledge base: this site's own guides, so answers match the pages.
-   - Before launch: set a monthly spending cap, and add piesolar.com to the agent's allowlist.
-   - Needs from Joseph: the agent ID. ElevenLabs → Agents → create an agent → its ID is on the agent's page and in the Widget embed code (`agent-id="…"`).
-   - Embed: `<elevenlabs-convai agent-id="…"></elevenlabs-convai>` plus the widget script, added site-wide by `_build/build.py`.
-2. **"Listen to this page" buttons**: pre-recorded narration of How solar works and the red flags list, in Joseph's cloned voice, English and Spanish. Generated once; no running cost.
-3. **Voiceover for project videos**: see the separate project-stories workflow chat.
-4. **Quote checker read-aloud**: needs a shorter spoken summary first; refine before building.
+1. **"Guide me" learning paths** (Joseph's favorite direction)
+   - Not an FAQ. Ask the visitor what they're trying to figure out (e.g. "I got a quote", "Do I need a battery?", "Is my bill too high for solar?"), then load only the content for that topic.
+   - Each topic = short pre-recorded clips in Joseph's cloned voice + the matching section of the site. Generated once, stored in `assets/`; no per-visitor cost.
+2. **Animated explainers**: short cartoon clips where the equipment explains itself: a solar panel, an optimizer, a microinverter, the battery controller (ESS). Voiced with ElevenLabs; could live in the "Guide me" paths and on How solar works.
+3. **"Listen to this page" buttons**: pre-recorded narration of How solar works and the red flags list, English and Spanish.
+4. **Voiceover for project videos**: see the project-stories workflow chat.
+5. **Quote audit read-aloud**: needs a shorter spoken summary first.
+
+### Tabled
+- **"Ask Pie Solar" live voice agent**: cool, but every conversation costs ElevenLabs minutes, and it would need guardrails and time limits. Revisit later. The draft name, description, first message and system prompt are in the Dec 18 chat.
 
 ## Site
 

@@ -61,11 +61,13 @@ def page(meta, body):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <script>
-/* Microsoft Clarity (heatmaps, recordings, traffic). No ad tracking. Visitors can opt out; see /privacy/. */
+/* Microsoft Clarity: which pages and tools people use, so we know what to improve. No ad tracking.
+   Visitors who choose "Stay anonymous" never load it (see /privacy/). */
 (function(c,l,a,r,i,t,y){{
-  c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
   var opt; try {{ opt = localStorage.getItem("pie-analytics"); }} catch (e) {{}}
-  c[a]("consentv2", {{ ad_Storage: "denied", analytics_Storage: opt === "off" ? "denied" : "granted" }});
+  if (opt === "off") return;
+  c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};
+  c[a]("consentv2", {{ ad_Storage: "denied", analytics_Storage: "granted" }});
   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
   y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 }})(window, document, "clarity", "script", "zv5saj3tsp");

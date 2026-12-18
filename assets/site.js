@@ -15,4 +15,12 @@
     catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C to copy'; }
     setTimeout(() => b.textContent = old, 2200);
   }));
+
+  // home illustration: glow the part whose label is hovered or focused
+  document.querySelectorAll('.art a.pin').forEach(a => {
+    const t = document.getElementById(a.dataset.target); if (!t) return;
+    const on = () => t.classList.add('on'), off = () => t.classList.remove('on');
+    a.addEventListener('mouseenter', on); a.addEventListener('mouseleave', off);
+    a.addEventListener('focus', on); a.addEventListener('blur', off);
+  });
 }

@@ -53,9 +53,14 @@ def page(meta, body):
 </html>
 """
 
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT / "_build" / "hero_svg.py")], check=True, stdout=subprocess.DEVNULL)
+HERO = (ROOT / "_build" / "hero.svg").read_text()
+
 for f in sorted(PAGES.glob("*.html")):
     first, _, body = f.read_text().partition("\n")
     meta = json.loads(first)
+    body = body.replace("<!--HERO-->", HERO)
     out = ROOT / meta["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(meta, body))

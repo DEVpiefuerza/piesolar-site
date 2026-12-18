@@ -16,8 +16,35 @@ NAV = [
     ("tools", "/tools/", "Tools"),
 ]
 
+TOOL_CSS = """<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+main.toolmain{flex:1;display:flex;flex-direction:column;min-height:0}
+.toolbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px clamp(16px,4vw,32px);border-bottom:1px solid var(--line);background:var(--pan);font-size:15px}
+.toolbar b{font-family:"Outfit",sans-serif;font-size:17px}
+.toolbar a{font-weight:600;text-decoration:none}
+.toolbar .back{color:var(--mut);font-weight:500}
+.toolbar .full{margin-left:auto}
+iframe.tool{flex:1;width:100%;min-height:0;border:0;display:block;background:#fff}
+</style>"""
+
+FOOTER = """<footer><div class="wrap">
+  <div><strong>Pie Solar</strong><br>Plain answers about home solar, from people who install it.</div>
+  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar</div>
+</div></footer>
+"""
+
 def page(meta, body):
-    depth = meta["out"].count("/")
+    """Ordinary pages get header + body + footer. Tool pages ({"tool": "/apps/x/"}) get the
+    header, a thin tool bar and the tool in a frame filling the rest of the window."""
+    tool = meta.get("tool")
+    if tool:
+        name = html.escape(meta["h1"])
+        main = (f'<main class="toolmain">\n<div class="toolbar"><a class="back" href="/tools/">← All tools</a><b>{name}</b>'
+                f'<a class="full" href="{tool}" target="_blank" rel="noopener">Full screen ↗</a></div>\n'
+                f'<iframe class="tool" src="{tool}" title="{name}" allow="clipboard-write; fullscreen"></iframe>\n</main>\n')
+    else:
+        main = f"<main>\n{body}\n</main>\n" + FOOTER
     navhtml = "".join(
         f'<a href="{href}"{" aria-current=page" if key == meta.get("nav") else ""}>{label}</a>'
         for key, href, label in NAV)
@@ -33,6 +60,7 @@ def page(meta, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
+{TOOL_CSS if tool else ""}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -40,14 +68,7 @@ def page(meta, body):
   <button class="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" aria-label="Main">{navhtml}</nav>
 </div></header>
-<main>
-{body}
-</main>
-<footer><div class="wrap">
-  <div><strong>Pie Solar</strong><br>Plain answers about home solar, from people who install it.</div>
-  <div class="small" style="color:#b9b0c5;max-width:52ch">General information, not legal, tax or financial advice. Rules and rates change; check your utility and the <a href="https://www.cpuc.ca.gov/solarguide">California Solar Consumer Protection Guide</a> before you sign anything. © <span id="yr"></span> Pie Solar</div>
-</div></footer>
-<script src="/assets/site.js"></script>
+{main}<script src="/assets/site.js"></script>
 {meta.get("script", "")}
 </body>
 </html>

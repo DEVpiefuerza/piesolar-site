@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photos to PDF &amp; JPEG | Pie Solar</title>
+<meta name="description" content="Turn iPhone HEIC photos into JPEGs or a captioned PDF, right in your browser. Nothing is uploaded.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+main.toolmain{flex:1;display:flex;flex-direction:column;min-height:0}
+.toolbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px clamp(16px,4vw,32px);border-bottom:1px solid var(--line);background:var(--pan);font-size:15px}
+.toolbar b{font-family:"Outfit",sans-serif;font-size:17px}
+.toolbar a{font-weight:600;text-decoration:none}
+.toolbar .back{color:var(--mut);font-weight:500}
+.toolbar .full{margin-left:auto}
+iframe.tool{flex:1;width:100%;min-height:0;border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/pie-mark.png" width="80" height="40" alt=""><span>Pie <b>Solar</b></span></a>
+  <button class="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/how-solar-works/">How solar works</a><a href="/sizing/">Size a system</a><a href="/review-a-quote/">Review a quote</a><a href="/tools/" aria-current=page>Tools</a></nav>
+</div></header>
+<main class="toolmain">
+<div class="toolbar"><a class="back" href="/tools/">← All tools</a><b>Photos to PDF &amp; JPEG</b><a class="full" href="/apps/heic-storyboard/" target="_blank" rel="noopener">Full screen ↗</a></div>
+<iframe class="tool" src="/apps/heic-storyboard/" title="Photos to PDF &amp; JPEG" allow="clipboard-write; fullscreen"></iframe>
+</main>
+<script src="/assets/site.js"></script>
+
+</body>
+</html>
